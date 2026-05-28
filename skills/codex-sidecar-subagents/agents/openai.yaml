@@ -1,0 +1,3 @@
+display_name: Codex Sidecar Subagents
+short_description: Coordinate external model APIs as bounded read-only Codex advisors.
+default_prompt: Use sidecar subagents to pressure-test this task with bounded evidence packets, keeping Codex as final verifier.

@@ -1,0 +1,41 @@
+{
+  "name": "codex-sidecar-subagents",
+  "version": "0.1.0",
+  "description": "Provider-neutral sidecar adapters and a Codex skill for using external model APIs as read-only subagents.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "codex-sidecar": "./bin/codex-sidecar.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "scripts/",
+    "tests/",
+    "skills/",
+    "examples/",
+    "assets/",
+    "docs/",
+    "CODEX_STARTUP_PROMPT.md",
+    ".env.example",
+    "sidecars.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "leakcheck": "node scripts/check-no-private-paths.mjs",
+    "verify": "npm run test && npm run leakcheck"
+  },
+  "keywords": [
+    "codex",
+    "subagents",
+    "sidecar",
+    "llm",
+    "agents",
+    "openai-compatible"
+  ]
+}

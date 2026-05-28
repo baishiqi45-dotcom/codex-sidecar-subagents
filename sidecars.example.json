@@ -1,0 +1,52 @@
+{
+  "providers": {
+    "ds": {
+      "type": "openai-compatible",
+      "displayName": "DeepSeek engineering sidecar",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "model": "deepseek-reasoner",
+      "temperature": 0.2,
+      "maxTokens": 4096,
+      "roles": ["engineering-review", "architecture-risk", "test-plan"]
+    },
+    "km": {
+      "type": "openai-compatible",
+      "displayName": "Kimi writing and synthesis sidecar",
+      "baseUrl": "https://api.moonshot.cn/v1",
+      "apiKeyEnv": "MOONSHOT_API_KEY",
+      "model": "kimi-k2",
+      "temperature": 0.7,
+      "roles": ["writing-review", "long-context-synthesis"]
+    },
+    "gm": {
+      "type": "command",
+      "displayName": "Gemini CLI sidecar",
+      "command": ["gemini", "--model", "gemini-2.5-pro"],
+      "roles": ["ui-review", "visual-critique", "freshness-check"]
+    },
+    "opus": {
+      "type": "openai-compatible",
+      "displayName": "Claude or Opus-class gateway sidecar",
+      "baseUrl": "https://your-openai-compatible-gateway.example/v1",
+      "apiKeyEnv": "ANTHROPIC_GATEWAY_API_KEY",
+      "model": "claude-opus-latest",
+      "temperature": 0.2,
+      "roles": ["architecture-review", "failure-mode-audit"]
+    }
+  },
+  "defaults": {
+    "mode": "pressure_test",
+    "readBoundary": "Read-only advisory. Do not modify files.",
+    "prohibited": [
+      "secrets",
+      "credentials",
+      "tokens",
+      "cookies",
+      "destructive commands",
+      "unrelated files",
+      "silent model downgrade"
+    ],
+    "output": "Concise findings with evidence IDs, risks, limits, and recommended actions."
+  }
+}
