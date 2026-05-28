@@ -17,6 +17,7 @@
     "assets/",
     "docs/",
     "CODEX_STARTUP_PROMPT.md",
+    "ONE_CLICK_CODEX_INSTALL_PROMPT.md",
     ".env.example",
     "sidecars.example.json",
     "README.md",

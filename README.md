@@ -76,13 +76,19 @@ npx codex-sidecar --doctor
 
 ## For Another Codex
 
-Give a fresh Codex this file first:
+For direct install, give a fresh Codex this file:
+
+```text
+ONE_CLICK_CODEX_INSTALL_PROMPT.md
+```
+
+For a slower handoff and explanation, give it this file:
 
 ```text
 CODEX_STARTUP_PROMPT.md
 ```
 
-It contains a copy-paste Chinese startup prompt so another Codex can find the repo, understand the boundary, install the skill, run no-key verification, and avoid leaking private paths or credentials.
+Both are Chinese copy-paste prompts. The one-click prompt installs and verifies the repo; the startup prompt explains the boundary and workflow in more detail.
 
 ## Install the Codex skill
 
