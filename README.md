@@ -68,6 +68,19 @@ No live API call:
 npx codex-sidecar --provider ds --dry-run --task "Review this plan."
 ```
 
+Package selected local evidence without giving the sidecar direct repo access:
+
+```bash
+npx codex-sidecar --provider ds --dry-run \
+  --evidence-file README.md \
+  --task "Review only the supplied local evidence excerpt."
+```
+
+`--evidence-file` only reads explicitly named files under the current working
+directory, rejects directories and binary files, and includes capped excerpts in
+the task packet. The sidecar still receives a prompt/API payload, not filesystem
+authority.
+
 Route check without API calls:
 
 ```bash

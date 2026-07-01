@@ -14,6 +14,7 @@ Evidence anchors:
 
 - DIFF-001: paste diff here
 - TEST-001: paste relevant test output here
+- FILE-001: optional excerpt added by `--evidence-file <path>`
 
 Expected output:
 

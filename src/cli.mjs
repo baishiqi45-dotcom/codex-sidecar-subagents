@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { loadConfig, getProvider } from "./config.mjs";
 import { buildTaskPacket } from "./task-packet.mjs";
+import { readEvidenceFiles } from "./evidence-files.mjs";
 import { callOpenAICompatible } from "./openai-compatible.mjs";
 import { callCommandProvider, commandExists } from "./command-adapter.mjs";
 
@@ -23,6 +24,7 @@ Options:
   --scope <text>         Scope/path/topic boundary
   --mode <mode>          raw_evidence_review | pressure_test | intake_only
   --evidence <text>      Evidence anchor. Repeatable
+  --evidence-file <path> Read a local evidence file and include a capped excerpt. Repeatable
   --task <text>          Task text when not using stdin
   --read-boundary <text> Read/write boundary
   --output <text>        Expected output format
@@ -35,7 +37,7 @@ Options:
 `;
 
 function parseArgs(argv) {
-  const options = { evidence: [] };
+  const options = { evidence: [], evidenceFiles: [] };
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -66,6 +68,9 @@ function parseArgs(argv) {
         break;
       case "--evidence":
         options.evidence.push(next());
+        break;
+      case "--evidence-file":
+        options.evidenceFiles.push(next());
         break;
       case "--task":
         options.task = next();
@@ -200,6 +205,7 @@ export async function main(argv) {
   const taskText = options.task || stdinText;
   const { config } = await loadConfig(options.config, { allowExample: options.dryRun });
   const provider = getProvider(config, options.provider);
+  const evidenceFiles = await readEvidenceFiles(options.evidenceFiles);
 
   const packet = buildTaskPacket({
     providerId: options.provider,
@@ -210,6 +216,7 @@ export async function main(argv) {
     scope: options.scope,
     mode: options.mode,
     evidence: options.evidence,
+    evidenceFiles,
     input: taskText,
     readBoundary: options.readBoundary,
     output: options.output,
