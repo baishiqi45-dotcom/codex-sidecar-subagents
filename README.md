@@ -4,6 +4,10 @@
 
 Use external model APIs as read-only sidecars for Codex.
 
+> **Status:** reference slice. This is a bounded advisor pattern behind larger
+> AI product-control workflows, not a multi-agent platform and not a substitute
+> for Codex-owned local verification.
+
 This project is a small, provider-neutral pattern:
 
 - Codex stays the main operator: it reads files, edits code, runs checks, and decides what to trust.
